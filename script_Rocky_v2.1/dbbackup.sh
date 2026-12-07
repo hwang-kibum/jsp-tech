@@ -2,6 +2,9 @@
 ###################################################
 #                global variables                 #
 ###################################################
+# COMMAND PATH
+export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:sbin:/bin
+
 #DB 계정정보
 USER="ID"
 PW="PASSWORD"
