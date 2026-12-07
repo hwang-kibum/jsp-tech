@@ -3,9 +3,9 @@
 #                global variables                 #
 ###################################################
 #DB 계정정보
-USER="root"
-PW="Wlfks@09!@#"
-host="localhost"
+USER="ID"
+PW="PASSWORD"
+host="HOSTNAME"
 
 #DB Name
 #DB_NM="test"
