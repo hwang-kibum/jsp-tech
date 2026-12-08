@@ -4,8 +4,8 @@
 ###################################################
 export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 #DB 계정정보
-ID='root'
-PW='Wlfks@09!@#'
+ID='ID'
+PW='PASSWORD'
 host=127.0.0.1
 #DB Name
 #DB_NM="test"
@@ -154,8 +154,8 @@ fail() {
 mkcnf() {
 tee /etc/mydumper.cnf > /dev/null << EOF
 [client]
-user=root
-password=$PW
+user='$ID'
+password='$PW'
 host=$host
 port=3306
 socket=/tmp/mysql.sock
