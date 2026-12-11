@@ -728,7 +728,7 @@ sudo cp -arp ${db_path}/support-files/systemd/mariadb.service ${db_path}/conf-se
 sudo sed -i '/^#/d' ${db_path}/conf-set/mariadb.service 
 sudo sed -i '/^\s*$/d' ${db_path}/conf-set/mariadb.service 
 sudo sed -i 's/ProtectHome=true/ProtectHome=false/' ${db_path}/conf-set/mariadb.service
-sudo sed -i 's|/usr/local/mysql/bin/mariadbd|'${db_path}'/bin/mariadbd-safe|' ${db_path}/conf-set/mariadb.service
+sudo sed -i 's|/usr/local/mysql/bin/mariadbd|'${db_path}'/bin/mariadbd|' ${db_path}/conf-set/mariadb.service
 sudo sed -i 's|/usr/local/mysql/data|'${dbdata_path}'|' ${db_path}/conf-set/mariadb.service
 sudo sed -i 's|/usr/local/mysql|'${db_path}'|g' ${db_path}/conf-set/mariadb.service
 sudo sed -i'' -r -e "/Type=notify/a\NotifyAccess=all" ${db_path}/conf-set/mariadb.service
@@ -740,9 +740,11 @@ sed -i '/^\[Service\]/a Environment="UMASK_DIR=0700"' ${db_path}/conf-set/mariad
 sed -i '/^\[Service\]/a Environment="UMASK=0640"' ${db_path}/conf-set/mariadb.service
 fi
 sed -i 's/^UMask=/#UMask=/' ${db_path}/conf-set/mariadb.service
+#### DB 이중화 조치변경
+sudo sed -i 's|^Restart=.*|Restart=no|' ${db_path}/conf-set/mariadb.service
+
 sudo chown -R root:root ${db_path}/conf-set/mariadb.service
 [[ "$USE_SERVICE" != "n" ]] && sudo cp -arp ${db_path}/conf-set/mariadb.service /usr/lib/systemd/system/mariadb.service
-
 
 sudo cp -arp ${db_path}/bin/galera_recovery ${db_path}/bin/galera_recovery.ori
 sudo sed -i 's|/usr/local/mysql|'${db_path}'|' ${db_path}/bin/galera_recovery
